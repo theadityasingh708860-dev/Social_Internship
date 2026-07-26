@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owner Dashboard — Hare & Harvest</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="brand"><span class="brand-mark">🌿</span> Hare & Harvest</a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">Our Story</a></li>
+      <li><a href="products.html">Shop</a></li>
+      <li><a href="cart.html" class="nav-cart">🛒 Cart <span class="cart-count" data-cart-count>0</span></a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="section">
+  <div class="container">
+
+    <!-- LOGIN -->
+    <div class="admin-login" id="login-box">
+      <h2 style="margin-top:0;">🔐 Owner login</h2>
+      <form id="login-form">
+        <div class="field" style="text-align:left;">
+          <label for="pwd">Password</label>
+          <input id="pwd" type="password" placeholder="Try: harvest123" required>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Log in</button>
+      </form>
+    </div>
+
+    <!-- DASHBOARD (hidden until logged in) -->
+    <div id="dashboard" style="display:none;">
+      <div class="admin-bar">
+        <div>
+          <p class="eyebrow">Owner dashboard</p>
+          <h1 style="margin-bottom:0;">Manage your store</h1>
+        </div>
+        <button class="btn btn-outline" id="logout-btn">Log out</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="products">Products</button>
+        <button class="admin-tab" data-tab="orders">Orders</button>
+      </div>
+
+      <!-- PRODUCTS TAB -->
+      <div id="tab-products">
+        <div class="form-box" style="margin-bottom:28px;">
+          <h3 style="margin-top:0;" id="form-title">Add a new product</h3>
+          <form id="product-form">
+            <input type="hidden" id="p-id">
+            <div class="form-grid">
+              <div class="field">
+                <label for="p-name">Product name</label>
+                <input id="p-name" required placeholder="e.g. Fresh Spinach">
+              </div>
+              <div class="field">
+                <label for="p-category">Category</label>
+                <select id="p-category">
+                  <option>Fruits</option>
+                  <option>Vegetables</option>
+                  <option>Dairy</option>
+                  <option>Grains</option>
+                  <option>Snacks</option>
+                  <option>Beverages</option>
+                  <option>Bakery</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="p-price">Price (₹)</label>
+                <input id="p-price" type="number" min="0" step="0.01" required placeholder="e.g. 60">
+              </div>
+              <div class="field">
+                <label for="p-unit">Unit</label>
+                <input id="p-unit" required placeholder="e.g. kg, litre, pack, dozen">
+              </div>
+              <div class="field">
+                <label for="p-stock">Stock available</label>
+                <input id="p-stock" type="number" min="0" required placeholder="e.g. 20">
+              </div>
+              <div class="field">
+                <label for="p-image">Image URL (optional)</label>
+                <input id="p-image" type="url" placeholder="https://…  leave blank for an icon">
+              </div>
+              <div class="field full">
+                <label for="p-desc">Short description</label>
+                <textarea id="p-desc" rows="2" placeholder="One line customers will see on the product card"></textarea>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;">
+              <button type="submit" class="btn btn-primary" id="submit-btn">Add product</button>
+              <button type="button" class="btn btn-outline" id="cancel-edit" style="display:none;">Cancel edit</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="product-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ORDERS TAB -->
+      <div id="tab-orders" style="display:none;">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th></tr>
+            </thead>
+            <tbody id="orders-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© <span data-year></span> Hare & Harvest. Built for a web development internship project.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

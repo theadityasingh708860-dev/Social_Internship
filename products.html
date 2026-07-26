@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop — Hare & Harvest</title>
+<meta name="description" content="Browse fresh produce, dairy, and pantry staples from Hare & Harvest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="brand"><span class="brand-mark">🌿</span> Hare & Harvest</a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">Our Story</a></li>
+      <li><a href="products.html" class="active">Shop</a></li>
+      <li><a href="cart.html" class="nav-cart">🛒 Cart <span class="cart-count" data-cart-count>0</span></a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="section-tight">
+  <div class="container">
+    <p class="eyebrow">Full catalogue</p>
+    <h1 style="margin-bottom:6px;">Shop the store</h1>
+    <p style="max-width:60ch;">Everything below is what's actually on our shelves today. Stock updates as orders come in.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px;">
+      <div class="filter-bar" id="filter-bar"></div>
+      <input class="search-input" id="search-input" type="search" placeholder="Search products…" aria-label="Search products">
+    </div>
+    <div class="product-grid" id="product-grid"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Hare & Harvest</h4>
+        <p style="color:#C9D7CD;">Your local grocery store — fresh produce, dairy, and pantry staples, ordered online.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="products.html">Shop</a></li>
+          <li><a href="cart.html">Cart</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit or call</h4>
+        <ul>
+          <li>12 Market Road, Meerut</li>
+          <li>+91 98765 43210</li>
+          <li>Open 7am – 9pm daily</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year></span> Hare & Harvest. Built for a web development internship project.</span>
+      <a href="admin.html" style="color:#C9D7CD;">Owner login</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/shop.js"></script>
+</body>
+</html>

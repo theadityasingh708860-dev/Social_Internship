@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hare & Harvest — Fresh, Local Groceries</title>
+<meta name="description" content="A family-run local grocery store — fresh produce, dairy and pantry staples, ordered online and delivered or picked up nearby.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="brand"><span class="brand-mark">🌿</span> Hare & Harvest</a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">Our Story</a></li>
+      <li><a href="products.html">Shop</a></li>
+      <li><a href="cart.html" class="nav-cart">🛒 Cart <span class="cart-count" data-cart-count>0</span></a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="fade-in">
+      <p class="eyebrow">Neighbourhood grocer, est. by the Rana family</p>
+      <h1>Fresh from our shelves to your doorstep.</h1>
+      <p class="lead">We hand-pick produce, dairy and pantry staples every morning from growers we know by name — then bring them to you online, without the markup of a big chain.</p>
+      <div class="hero-actions">
+        <a href="products.html" class="btn btn-wheat">Browse the shop →</a>
+        <a href="about.html" class="btn btn-outline" style="border-color:#fff;color:#fff;">Read our story</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">🧺</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Why shop with us</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="icon">🌱</span>
+        <h3>Sourced locally</h3>
+        <p>Most of what we sell comes from farms and dairies within a day's drive — picked at the right time, not shipped for shelf life.</p>
+      </div>
+      <div class="why-card">
+        <span class="icon">🤝</span>
+        <h3>Run by people you know</h3>
+        <p>No call centres. If something's wrong with your order, you can walk in and talk to us directly.</p>
+      </div>
+      <div class="why-card">
+        <span class="icon">📱</span>
+        <h3>Easy to order</h3>
+        <p>Browse, add to your basket, and pay by UPI or cash on delivery — the whole thing takes under two minutes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Picked this week</p>
+        <h2>Featured products</h2>
+      </div>
+      <a href="products.html" class="btn btn-outline">View full shop →</a>
+    </div>
+    <div class="product-grid" id="featured-grid"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container story-grid">
+    <div class="story-photo" aria-hidden="true">👨‍🌾</div>
+    <div>
+      <p class="eyebrow">A note from the owner</p>
+      <h2>"We started with one crate of tomatoes and a handcart."</h2>
+      <p>Hare & Harvest began in 2014 as a single stall selling whatever was ripe that week. Twelve years on, the handcart is gone, but the promise hasn't changed: fair prices, honest quality, and produce that hasn't spent a week in a warehouse.</p>
+      <a href="about.html" class="btn btn-primary">Read the full story</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Hare & Harvest</h4>
+        <p style="color:#C9D7CD;">Your local grocery store — fresh produce, dairy, and pantry staples, ordered online.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">Our Story</a></li>
+          <li><a href="products.html">Shop</a></li>
+          <li><a href="cart.html">Cart</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit or call</h4>
+        <ul>
+          <li>12 Market Road, Meerut</li>
+          <li>+91 98765 43210</li>
+          <li>Open 7am – 9pm daily</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year></span> Hare & Harvest. Built for a web development internship project.</span>
+      <a href="admin.html" style="color:#C9D7CD;">Owner login</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/nav.js"></script>
+<script>
+  function renderFeatured() {
+    const grid = document.getElementById("featured-grid");
+    const products = getProducts().slice(0, 4);
+    if (products.length === 0) {
+      grid.innerHTML = `<div class="empty-state"><span class="icon">🧺</span>No products yet — check back soon.</div>`;
+      return;
+    }
+    grid.innerHTML = products.map(productCardHTML).join("");
+    grid.querySelectorAll("[data-add]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        addToCart(btn.dataset.add, 1);
+        showToast("Added to cart");
+      });
+    });
+  }
+
+  function productCardHTML(p) {
+    const low = p.stock > 0 && p.stock <= 5;
+    const out = p.stock <= 0;
+    return `
+      <div class="product-card ${out ? "out-of-stock" : ""}">
+        <div class="product-media">${productMediaHTML(p)}</div>
+        <div class="product-body">
+          <span class="stamp product-cat">${categoryIcon(p.category)} ${escapeHTML(p.category)}</span>
+          <h3 class="product-name">${escapeHTML(p.name)}</h3>
+          <p class="product-desc">${escapeHTML(p.description)}</p>
+          ${out ? '<span class="stock-low">Out of stock</span>' : low ? `<span class="stock-low">Only ${p.stock} left</span>` : ""}
+          <div class="product-foot">
+            <span class="price-tag">${formatPrice(p.price)} <span class="unit">/ ${escapeHTML(p.unit)}</span></span>
+            <button class="btn btn-primary" style="padding:8px 16px;" data-add="${p.id}" ${out ? "disabled" : ""}>Add</button>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  renderFeatured();
+</script>
+</body>
+</html>

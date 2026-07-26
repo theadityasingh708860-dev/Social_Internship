@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart — Hare & Harvest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="brand"><span class="brand-mark">🌿</span> Hare & Harvest</a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">Our Story</a></li>
+      <li><a href="products.html">Shop</a></li>
+      <li><a href="cart.html" class="nav-cart active">🛒 Cart <span class="cart-count" data-cart-count>0</span></a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="section">
+  <div class="container">
+
+    <div id="cart-view">
+      <h1 style="margin-bottom:24px;">Your cart</h1>
+      <div class="cart-layout">
+        <div>
+          <div class="summary-box" id="cart-items-box">
+            <!-- cart items injected here -->
+          </div>
+        </div>
+
+        <div>
+          <div class="summary-box" style="margin-bottom:20px;">
+            <h3 style="margin-top:0;">Order summary</h3>
+            <div class="summary-row"><span>Subtotal</span><span id="sum-subtotal">₹0</span></div>
+            <div class="summary-row"><span>Delivery</span><span id="sum-delivery">Free</span></div>
+            <div class="summary-row total"><span>Total</span><span id="sum-total">₹0</span></div>
+          </div>
+
+          <form class="form-box" id="checkout-form">
+            <h3 style="margin-top:0;">Delivery details</h3>
+            <div class="field">
+              <label for="cust-name">Full name</label>
+              <input id="cust-name" name="name" type="text" required placeholder="e.g. Priya Sharma">
+            </div>
+            <div class="field">
+              <label for="cust-phone">Phone number</label>
+              <input id="cust-phone" name="phone" type="tel" required pattern="[0-9]{10}" placeholder="10-digit mobile number">
+            </div>
+            <div class="field">
+              <label for="cust-address">Delivery address</label>
+              <textarea id="cust-address" name="address" rows="3" required placeholder="House no., street, area, landmark"></textarea>
+            </div>
+
+            <h3>Payment method</h3>
+            <div class="pay-options" id="pay-options">
+              <label class="pay-option selected">
+                <input type="radio" name="payment" value="cod" checked>
+                <span>
+                  <strong>💵 Cash on Delivery</strong>
+                  <span class="desc">Pay in cash when your order arrives.</span>
+                </span>
+              </label>
+              <label class="pay-option">
+                <input type="radio" name="payment" value="upi">
+                <span>
+                  <strong>📲 UPI</strong>
+                  <span class="desc">Pay instantly using any UPI app (GPay, PhonePe, Paytm).</span>
+                </span>
+              </label>
+            </div>
+
+            <div id="upi-box" style="display:none;margin-bottom:16px;">
+              <div class="field">
+                <label for="upi-id">Your UPI ID</label>
+                <input id="upi-id" name="upi" type="text" placeholder="yourname@upi">
+              </div>
+              <p style="font-size:0.82rem;">You'll get a payment request on your UPI app for the order total. This demo simulates that confirmation instantly — see the note in the project README for wiring up a real gateway like Razorpay.</p>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Place order</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div id="confirmation-view" style="display:none;">
+      <div class="confirmation">
+        <span class="icon">✅</span>
+        <h2>Order placed!</h2>
+        <p>Thanks — we've got your order and we're getting it ready.</p>
+        <div class="order-id" id="conf-order-id"></div>
+        <p id="conf-summary"></p>
+        <a href="products.html" class="btn btn-primary">Continue shopping</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© <span data-year></span> Hare & Harvest. Built for a web development internship project.</span>
+      <a href="admin.html" style="color:#C9D7CD;">Owner login</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/cart.js"></script>
+</body>
+</html>
